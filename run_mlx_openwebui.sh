@@ -1,6 +1,6 @@
 #!/bin/bash
 
-MODEL_NAME=""
+MODEL_NAME="mlx-community/Mistral-7B-Instruct-v0.3-4bit" # Default model name
 LOG_FILE="mlx_server.log"
 MLX_PID=0
 
@@ -34,12 +34,6 @@ while [[ "$#" -gt 0 ]]; do
             ;;
     esac
 done
-
-# Check if model name is provided
-if [ -z "$MODEL_NAME" ]; then
-  echo "Usage: $0 --model <model_name>"
-  exit 1
-fi
 
 echo "Starting MLX LM Server with model: $MODEL_NAME on host 0.0.0.0:8000..."
 echo "Server logs will be written to $LOG_FILE"
